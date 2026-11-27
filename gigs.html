@@ -52,7 +52,7 @@
   <meta name="description"
     content="Upcoming gigs for JAVI BEAT, international DJ based in Dubai. Catch his Saturday brunch sets at Lola Taberna Dubai and see the venues he has played.">
   <meta name="ai-content-summary"
-    content="Upcoming gigs for DJ Javi Beat: Saturday brunch at Lola Taberna Dubai (2-5 PM) until December 2026, plus New Year's Eve at Lola Taberna from 8 PM. Venues played include Nikki Beach Mallorca, Drift Beach Club, AURA Skypool, Attiko, Varadero Mallorca and Provocateur Dubai.">
+    content="Upcoming gigs for DJ Javi Beat: Saturday brunch at Lola Taberna Dubai (2-5 PM) until December 2026 (Christmas week on Friday Dec 25), Ladies Night every Tuesday in December 2026 (9 PM-12 AM), plus New Year's Eve at Lola Taberna from 8 PM. Venues played include Nikki Beach Mallorca, Drift Beach Club, AURA Skypool, Attiko, Varadero Mallorca and Provocateur Dubai.">
 
   <script type="application/ld+json">
   {
@@ -267,15 +267,23 @@
        time, and optionally comment / isEvent for special events. -->
   <script>
     document.addEventListener("DOMContentLoaded", function () {
-      // Lola Taberna Dubai: every Saturday from Oct 31 to Dec 26 2026
+      // Lola Taberna Dubai: every Saturday from Oct 31 to Dec 26 2026 (brunch)
       const LOLA_SATURDAYS = [];
       for (let d = new Date('2026-10-31T12:00:00'); d <= new Date('2026-12-31T12:00:00'); d.setDate(d.getDate() + 7)) {
         LOLA_SATURDAYS.push(d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'));
       }
 
-      const GIGS = LOLA_SATURDAYS.map(function (d) {
+      // Christmas week: the brunch moves from Sat Dec 26 to Fri Dec 25
+      const BRUNCH_DATES = LOLA_SATURDAYS.map(function (d) { return d === '2026-12-26' ? '2026-12-25' : d; });
+
+      // Ladies Night: every Tuesday in December 2026
+      const LADIES_TUESDAYS = ['2026-12-01', '2026-12-08', '2026-12-15', '2026-12-22', '2026-12-29'];
+
+      const GIGS = BRUNCH_DATES.map(function (d) {
         return { venue: 'Lola Taberna Dubai', date: d, time: '2:00 PM \u2013 5:00 PM', comment: 'Brunch', isEvent: false };
-      }).concat([
+      }).concat(LADIES_TUESDAYS.map(function (d) {
+        return { venue: 'Lola Taberna Dubai', date: d, time: '9:00 PM \u2013 12:00 AM', comment: 'Ladies Night', isEvent: false };
+      })).concat([
         { venue: 'Lola Taberna Dubai', date: '2026-12-31', time: 'From 8:00 PM', comment: 'NYE', isEvent: true },
         // One-off gigs go here, e.g.:
         // { venue: 'Lola Taberna Dubai', date: '2026-11-15', time: '8:00 PM', comment: 'Special Night', isEvent: true },
